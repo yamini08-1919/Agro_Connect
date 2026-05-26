@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Products - AgroConnect</title>
+
+    <!-- Bootstrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<!-- Navbar Start -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-success">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="#">
+            AgroConnect
+        </a>
+
+        <div>
+
+            <a href="index.html" class="btn btn-light me-2">
+                Home
+            </a>
+
+            <a href="products.html" class="btn btn-warning me-2">
+                Products
+            </a>
+
+            <a href="cart.html" class="btn btn-info">
+                Cart
+            </a>
+            <button class="btn btn-dark"
+        onclick="toggleTheme()">
+
+    Dark Mode
+
+</button>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- Products Section -->
+
+<div class="container mt-5">
+
+    <!-- Heading -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h1>
+        Available Products
+    </h1>
+
+    <input type="text"
+           id="searchInput"
+           class="form-control w-25"
+           placeholder="Search Products"
+           onkeyup="searchProducts()">
+
+</div>
+
+<!-- Filter Buttons -->
+
+<div class="mb-4">
+
+    <button class="btn btn-success me-2"
+            onclick="filterProducts('all')">
+
+        All
+
+    </button>
+
+    <button class="btn btn-warning me-2"
+            onclick="filterProducts('low')">
+
+        Below ₹50
+
+    </button>
+
+    <button class="btn btn-danger"
+            onclick="filterProducts('high')">
+
+        Above ₹50
+
+    </button>
+
+</div>
+
+    <!-- Product List -->
+
+    <div class="row" id="product-list">
+
+    </div>
+
+</div>
+<!-- Product Modal -->
+
+<div class="modal fade"
+     id="productModal"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <!-- Header -->
+
+            <div class="modal-header bg-success text-white">
+
+                <h5 class="modal-title">
+
+                    Product Details
+
+                </h5>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+
+                </button>
+
+            </div>
+
+            <!-- Body -->
+
+            <div class="modal-body">
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <img id="modalImage"
+                             class="img-fluid rounded">
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <h2 id="modalName"></h2>
+
+                        <h4 id="modalPrice"
+                            class="text-success mt-3">
+
+                        </h4>
+
+                        <p class="mt-4">
+
+                            Fresh organic farm product directly
+                            from local farmers.
+
+                        </p>
+
+                        <button class="btn btn-success mt-3">
+
+                            Buy Now
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- JavaScript -->
+
+<script src="js/products.js"></script>
+<script src="js/theme.js"></script>
+
+</body>
+
+</html>
